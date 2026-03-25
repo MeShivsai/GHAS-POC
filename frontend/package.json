@@ -18,7 +18,7 @@
     "dompurify": "2.2.7",
     "lodash": "4.17.20",
     "node-forge": "0.10.0",
-    "minimist": "1.2.5",
+    "minimist": "1.2.6",
     "handlebars": "4.7.6",
     "jquery": "3.5.1"
   },
