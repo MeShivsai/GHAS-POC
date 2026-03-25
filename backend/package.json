@@ -9,7 +9,7 @@
     "test": "jest --coverage"
   },
   "dependencies": {
-    "express": "4.17.1",
+    "express": "4.22.0",
     "mongoose": "5.13.3",
     "jsonwebtoken": "8.5.1",
     "bcrypt": "5.0.1",
