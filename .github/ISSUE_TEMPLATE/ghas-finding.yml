@@ -1,0 +1,31 @@
+name: "🔐 GHAS Finding - Code Scanning"
+description: Track remediation of a CodeQL finding
+labels: ["security", "code-scanning"]
+body:
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options: [Critical, High, Medium, Low]
+    validations:
+      required: true
+  - type: input
+    id: codeql-rule
+    attributes:
+      label: CodeQL Rule ID
+      placeholder: "e.g. js/sql-injection"
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: File + Line
+      placeholder: "e.g. backend/src/routes/auth.js:45"
+  - type: textarea
+    id: description
+    attributes:
+      label: Vulnerability Description
+  - type: textarea
+    id: fix
+    attributes:
+      label: Proposed Fix

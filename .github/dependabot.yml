@@ -1,0 +1,72 @@
+version: 2
+updates:
+  # Backend npm dependencies
+  - package-ecosystem: "npm"
+    directory: "/backend"
+    schedule:
+      interval: "daily"
+      time: "08:00"
+      timezone: "UTC"
+    open-pull-requests-limit: 20
+    labels:
+      - "dependencies"
+      - "backend"
+      - "security"
+    reviewers:
+      - "security-team"
+    commit-message:
+      prefix: "chore(deps)"
+      include: "scope"
+    # Group minor/patch updates to reduce noise
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    # Security updates should never be ignored
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]  # Review major updates manually
+
+  # Frontend npm dependencies
+  - package-ecosystem: "npm"
+    directory: "/frontend"
+    schedule:
+      interval: "daily"
+      time: "08:00"
+      timezone: "UTC"
+    open-pull-requests-limit: 20
+    labels:
+      - "dependencies"
+      - "frontend"
+      - "security"
+    groups:
+      react-ecosystem:
+        patterns:
+          - "react*"
+          - "@types/react*"
+      security-critical:
+        patterns:
+          - "axios"
+          - "lodash"
+          - "minimist"
+
+  # Root npm dependencies
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "root"
+
+  # GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+      - "github-actions"
+    commit-message:
+      prefix: "chore(actions)"

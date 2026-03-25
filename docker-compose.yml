@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      # 🚨 For local dev only — use secrets manager in prod
+      - NODE_ENV=development
+      - MONGO_URI=mongodb://admin:P@ssw0rd!SuperSecret123@mongo:27017/ghas_poc
+      - JWT_SECRET=local-dev-secret-change-in-prod
+      - PORT=3001
+    volumes:
+      - ./backend/src:/app/backend/src
+      - /var/uploads:/var/uploads
+    depends_on:
+      - mongo
+      - redis
+    # 🚨 No resource limits — DoS risk
+    # limits:
+    #   memory: 512m
+    #   cpus: '0.5'
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:3001/api
+    volumes:
+      - ./frontend/src:/app/src
+
+  mongo:
+    image: mongo:4.4  # 🚨 Outdated MongoDB — Trivy/Dependabot will flag
+    ports:
+      - "27017:27017"  # 🚨 MongoDB port exposed to host — should be internal only
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: P@ssw0rd!SuperSecret123  # 🚨 Hardcoded in compose
+    volumes:
+      - mongo_data:/data/db
+
+  redis:
+    image: redis:6.0  # 🚨 Outdated Redis
+    ports:
+      - "6379:6379"   # 🚨 Redis exposed without auth
+    # Missing: requirepass, bind 127.0.0.1
+
+volumes:
+  mongo_data:

@@ -1,0 +1,26 @@
+name: "GHAS POC - CodeQL Config"
+
+# Paths to analyze
+paths:
+  - backend/src
+  - frontend/src
+
+# Paths to exclude
+paths-ignore:
+  - "**/node_modules/**"
+  - "**/dist/**"
+  - "**/build/**"
+  - "**/*.min.js"
+  - "**/*.test.js"
+  - "**/*.spec.js"
+
+# Query suites — use security-extended for maximum coverage
+# Options: security-extended | security-and-quality | default
+queries:
+  - uses: security-extended
+  - uses: security-and-quality
+
+# Disable specific queries if they produce too much noise
+# query-filters:
+#   - exclude:
+#       id: js/unused-local-variable
