@@ -3,7 +3,7 @@
 // for GitHub Advanced Security demonstration purposes ONLY.
 // DO NOT use this code in production without fixing all flagged issues.
 
-PASSWORD = Something_google123
+GITHUB_TOKEN=ghp_aBcDeFgHiJkLmNoPqRsTuVwXyZ123456
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
