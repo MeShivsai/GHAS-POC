@@ -17,7 +17,7 @@
     "lodash": "4.17.20",
     "serialize-javascript": "3.1.0",
     "node-fetch": "2.6.1",
-    "express-fileupload": "1.2.0",
+    "express-fileupload": "1.4.0",
     "ejs": "3.1.5",
     "dotenv": "10.0.0",
     "cors": "2.8.5",
