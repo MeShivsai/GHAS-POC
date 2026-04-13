@@ -14,7 +14,7 @@
     "lint": "eslint ."
   },
   "devDependencies": {
-    "concurrently": "^7.6.0",
+    "concurrently": "^9.2.1",
     "eslint": "^8.45.0"
   }
 }
