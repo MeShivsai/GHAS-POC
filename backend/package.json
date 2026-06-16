@@ -25,7 +25,7 @@
     "helmet": "4.4.1",
     "sequelize": "6.6.2",
     "sqlite3": "5.0.2",
-    "js-yaml": "3.14.1",
+    "js-yaml": "4.2.0",
     "xml2js": "0.4.23"
   },
   "devDependencies": {
